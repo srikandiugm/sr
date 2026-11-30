@@ -469,3 +469,28 @@ body {
     .logo-showcase img { width: 140px; }
     .meaning-table th, .meaning-table td { padding: 12px 14px; font-size: 0.92rem; }
 }
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% - 4px);
+    left: 0;
+    z-index: 1100;
+    background-color: var(--white);
+    min-width: 210px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    list-style: none;
+    padding: 8px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
