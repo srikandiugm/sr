@@ -494,3 +494,40 @@ body {
     visibility: visible;
     transform: translateY(0);
 }
+
+/* --- ARTICLE: PROGRAMS TABLE THUMBNAILS --- */
+.proker-table th:first-child,
+.proker-table td:first-child {
+    width: 140px;
+    white-space: nowrap;
+}
+
+.proker-table th:nth-child(2),
+.proker-table td:nth-child(2) {
+    width: 220px;
+    text-align: center;
+}
+
+.doc-thumb {
+    width: 180px;
+    height: 120px;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--bg-soft-pink);
+    border: 1px solid var(--border-color);
+}
+
+.doc-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .doc-thumb {
+        width: 140px;
+        height: 95px;
+    }
+}
