@@ -162,6 +162,7 @@ body {
     color: var(--text-muted);
     margin-bottom: 24px;
 }
+
 .hero-actions {
     display: flex;
     justify-content: center;
@@ -184,7 +185,11 @@ body {
 
 /* --- 4. SHARED SECTIONS & CARDS --- */
 .section, .about-section { padding: 70px 0; }
-.bg-alt, .about-section.alt-bg { background-color: var(--bg-light-pink); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+.bg-alt, .about-section.alt-bg {
+    background-color: var(--bg-light-pink);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
 
 .about-card, .vm-card {
     background-color: var(--white);
@@ -192,6 +197,17 @@ body {
     border-radius: 12px;
     padding: 36px;
     box-shadow: var(--shadow);
+}
+
+.vm-card h2, .about-section-header h2, .section-title h2 {
+    font-size: 1.75rem;
+    color: var(--text-navy);
+    margin-bottom: 12px;
+}
+
+.vm-card p, .about-card p {
+    color: var(--text-muted);
+    line-height: 1.7;
 }
 
 /* --- 5. INDEX: VISION & MISSION --- */
@@ -224,32 +240,38 @@ body {
     margin-bottom: 20px;
 }
 
-.vm-card h2, .about-section-header h2, .section-title h2 {
-    font-size: 1.75rem;
-    color: var(--text-navy);
-    margin-bottom: 12px;
-}
-
-.vm-card p, .about-card p {
+.vm-list {
+    list-style-type: disc;
+    padding-left: 20px;
     color: var(--text-muted);
     line-height: 1.7;
+    font-size: 1rem;
 }
 
-/* --- 6. ABOUT: MASCOT --- */
-.mascot-container {
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 32px;
-    align-items: center;
+.vm-list li { margin-bottom: 10px; }
+.vm-list li:last-child { margin-bottom: 0; }
+.vm-list li::marker { color: var(--primary-pink-dark); }
+
+/* --- 6. ABOUT: HERO BULLETS, CAROUSEL & MAKNA LOGO --- */
+.about-hero-content p {
+    max-width: none;
+    margin-bottom: 16px;
 }
 
-.mascot-text h3 {
-    font-size: 1.5rem;
-    color: var(--text-navy);
-    margin-bottom: 12px;
+.hero-inline-bullets {
+    list-style-type: disc;
+    list-style-position: inside;
+    padding-left: 0;
+    margin: 0 auto;
+    max-width: 680px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
 }
 
-/* --- 7. ABOUT: HORIZONTAL SWIPEABLE INSTAGRAM CAROUSEL --- */
+.hero-inline-bullets li { margin-bottom: 8px; }
+.hero-inline-bullets li:last-child { margin-bottom: 0; }
+.hero-inline-bullets li::marker { color: var(--primary-pink-dark); }
+
 .insta-carousel-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -259,19 +281,9 @@ body {
     scroll-snap-type: x mandatory;
 }
 
-.insta-carousel-wrapper::-webkit-scrollbar {
-    height: 8px;
-}
-
-.insta-carousel-wrapper::-webkit-scrollbar-track {
-    background: var(--bg-soft-pink);
-    border-radius: 4px;
-}
-
-.insta-carousel-wrapper::-webkit-scrollbar-thumb {
-    background: var(--primary-pink);
-    border-radius: 4px;
-}
+.insta-carousel-wrapper::-webkit-scrollbar { height: 8px; }
+.insta-carousel-wrapper::-webkit-scrollbar-track { background: var(--bg-soft-pink); border-radius: 4px; }
+.insta-carousel-wrapper::-webkit-scrollbar-thumb { background: var(--primary-pink); border-radius: 4px; }
 
 .insta-carousel-track {
     display: flex;
@@ -297,19 +309,15 @@ body {
     background-color: var(--bg-light-pink);
     border-bottom: 1px solid var(--border-color);
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    color: var(--primary-pink-dark);
-    font-weight: 600;
-    font-size: 0.95rem;
 }
 
 .insta-img-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
 }
 
 .insta-caption {
@@ -340,11 +348,62 @@ body {
     transition: color 0.2s ease;
 }
 
-.insta-link:hover {
-    color: var(--primary-pink-dark);
+.insta-link:hover { color: var(--primary-pink-dark); }
+
+/* Makna Logo Showcase & Table */
+.logo-showcase {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 0 28px;
 }
 
-/* --- 8. FOOTER --- */
+.logo-showcase img {
+    width: 190px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.logo-intro {
+    color: var(--text-navy);
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.meaning-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.meaning-table th {
+    background-color: var(--primary-pink-dark);
+    color: var(--white);
+    font-weight: 700;
+    padding: 14px 18px;
+    text-align: center;
+    border: 1px solid var(--primary-pink-dark);
+}
+
+.meaning-table td {
+    padding: 14px 18px;
+    color: var(--text-navy);
+    border: 1px solid var(--border-color);
+    vertical-align: top;
+    line-height: 1.65;
+}
+
+.meaning-table tbody tr:nth-child(even) { background-color: var(--bg-light-pink); }
+.meaning-table tbody tr:nth-child(odd) { background-color: var(--white); }
+
+/* --- 7. FOOTER --- */
 .footer {
     background-color: var(--bg-light-pink);
     border-top: 1px solid var(--border-color);
@@ -399,102 +458,14 @@ body {
     font-size: 0.85rem;
 }
 
-/* --- 9. RESPONSIVE BREAKPOINTS --- */
+/* --- 8. RESPONSIVE BREAKPOINTS --- */
 @media (max-width: 768px) {
-    .vision-mission-grid, .mascot-container, .footer-grid {
+    .vision-mission-grid, .footer-grid {
         grid-template-columns: 1fr;
     }
 }
 
-.mascot-container {
-    display: grid;
-    grid-template-columns: 250px 1fr;
-    gap: 32px;
-    align-items: center;
-}
-
-.mascot-media {
-    min-width: 0;
-    width: 100%;
-    height: 250px;
-    background-color: var(--bg-soft-pink);
-    border-radius: 10px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mascot-media img {
-    display: block;
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-}
-
-.mascot-text h3 {
-    font-size: 1.5rem;
-    color: var(--text-navy);
-    margin-bottom: 12px;
-}
-
-@media (max-width: 768px) {
-    .mascot-container {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* --- VISION & MISSION BULLET LISTS --- */
-.vm-list {
-    list-style-type: disc;
-    padding-left: 20px;
-    color: var(--text-muted);
-    line-height: 1.7;
-    font-size: 1rem;
-}
-
-.vm-list li {
-    margin-bottom: 10px;
-}
-
-.vm-list li:last-child {
-    margin-bottom: 0;
-}
-
-.vm-list li::marker {
-    color: var(--primary-pink-dark);
-}
-
-/* --- ABOUT HERO INLINE BULLETS --- */
-.about-hero-content {
-    text-align: center;
-}
-
-.about-hero-content p {
-    max-width: none;
-    margin-bottom: 16px;
-}
-
-.hero-inline-bullets {
-    list-style-type: disc;
-    list-style-position: inside;
-    padding-left: 0;
-    margin: 0 auto;
-    max-width: 680px;
-    color: var(--text-muted);
-    font-size: 1.05rem;
-}
-
-.hero-inline-bullets li {
-    margin-bottom: 8px;
-}
-
-.hero-inline-bullets li:last-child {
-    margin-bottom: 0;
-}
-
-.hero-inline-bullets li::marker {
-    color: var(--primary-pink-dark);
+@media (max-width: 600px) {
+    .logo-showcase img { width: 140px; }
+    .meaning-table th, .meaning-table td { padding: 12px 14px; font-size: 0.92rem; }
 }
