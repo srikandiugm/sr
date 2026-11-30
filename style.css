@@ -415,3 +415,21 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* --- MASCOT IMAGE --- */
+.mascot-media {
+    height: 220px;
+    background-color: var(--bg-soft-pink);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mascot-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
