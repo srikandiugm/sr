@@ -1,159 +1,110 @@
-const EMISSION_FACTORS = {
-  distance: 0.21,     // kg CO₂ per km
-  plastic: 0.03,      // kg CO₂ per item
-  electricity: 0.45   // kg CO₂ per kWh
-};
-
-const INPUT_IDS = ["distance", "plastic", "electricity"];
-let toastTimeout;
-
 document.addEventListener("DOMContentLoaded", () => {
-  initTheme();
-  loadSavedResult();
+  initActiveNavLink();
+  initDropdowns();
+  initSamePageSmoothScroll();
 });
 
-function initTheme() {
-  const themeToggle = document.getElementById("themeToggle");
-  if (!themeToggle) return;
+/**
+ * Highlights the top-level nav link matching the current HTML filename.
+ */
+function initActiveNavLink() {
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const topLinks = document.querySelectorAll(".nav-links > li > a");
 
-  if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark");
-  }
-  updateThemeIcon(themeToggle);
-
-  themeToggle.addEventListener("click", () => {
-    const isDark = document.body.classList.toggle("dark");
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-    updateThemeIcon(themeToggle);
+  topLinks.forEach((link) => {
+    const hrefPage = (link.getAttribute("href") || "").split("#")[0];
+    link.classList.toggle("active", hrefPage === currentPage);
   });
 }
 
-function updateThemeIcon(btn = document.getElementById("themeToggle")) {
-  if (!btn) return;
-  btn.textContent = document.body.classList.contains("dark") ? "☀" : "☾";
-}
+/**
+ * Improves dropdown usability on click, touch, and keyboard without blocking navigation.
+ */
+function initDropdowns() {
+  const dropdowns = document.querySelectorAll(".dropdown");
 
-function loadSavedResult() {
-  const savedResult = localStorage.getItem("ecoResult");
-  const savedEl = document.getElementById("savedResult");
-  if (!savedEl) return;
+  dropdowns.forEach((dropdown) => {
+    const toggleLink = dropdown.querySelector(":scope > a");
+    const menu = dropdown.querySelector(".dropdown-menu");
+    if (!toggleLink || !menu) return;
 
-  savedEl.textContent = savedResult
-    ? `${savedResult} kg CO₂ / hari`
-    : "Belum ada data";
-}
+    // On touch/mobile viewports or when clicking the chevron/parent link with no submenu click yet,
+    // allow normal navigation on desktop while supporting tap toggle on smaller screens.
+    toggleLink.addEventListener("click", (e) => {
+      const isMobile = window.innerWidth <= 900;
+      if (!isMobile) return;
 
-function toggleMenu() {
-  const nav = document.querySelector(".topbar nav");
-  if (!nav) return;
+      const isOpen = dropdown.classList.contains("is-open");
+      if (!isOpen) {
+        e.preventDefault();
+        closeAllDropdowns(dropdown);
+        dropdown.classList.add("is-open");
+        toggleLink.setAttribute("aria-expanded", "true");
+      }
+    });
 
-  const isOpen = nav.classList.toggle("open");
-  Object.assign(nav.style, {
-    display: isOpen ? "flex" : "none",
-    position: "absolute",
-    top: "58px",
-    left: "0",
-    right: "0",
-    background: "inherit",
-    padding: "18px 7%",
-    flexDirection: "column"
+    // Close dropdown after selecting an item inside it
+    menu.querySelectorAll("a").forEach((subLink) => {
+      subLink.addEventListener("click", () => {
+        closeAllDropdowns();
+      });
+    });
+  });
+
+  // Close open dropdowns when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".dropdown")) {
+      closeAllDropdowns();
+    }
+  });
+
+  // Close open dropdowns on Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeAllDropdowns();
+    }
   });
 }
 
-function showMessage(message) {
-  const toast = document.getElementById("toast");
-  if (!toast) return;
-
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => toast.classList.remove("show"), 2200);
-}
-
-function getNumericInput(id) {
-  const val = Number(document.getElementById(id)?.value);
-  return Number.isFinite(val) && val > 0 ? val : 0;
-}
-
-function buildRecommendations(distance, plastic, electricity) {
-  const tips = [];
-
-  if (distance > 10) {
-    tips.push("Pertimbangkan berjalan kaki, sepeda, atau transportasi umum untuk sebagian perjalanan.");
-  }
-  if (plastic > 3) {
-    tips.push("Kurangi barang sekali pakai dan gunakan barang yang dapat dipakai ulang.");
-  }
-  if (electricity > 5) {
-    tips.push("Matikan perangkat yang tidak digunakan dan pertimbangkan perangkat hemat energi.");
-  }
-  if (!tips.length) {
-    tips.push("Kebiasaanmu terlihat cukup rendah dari input sederhana ini. Pertahankan dan terus belajar!");
-  }
-
-  return tips;
-}
-
-function getImpactSummary(emission) {
-  if (emission < 5) return "Impact relatif rendah dari input ini.";
-  if (emission < 10) return "Impact sedang. Masih ada ruang untuk perbaikan.";
-  return "Impact cukup tinggi. Coba beberapa rekomendasi di bawah.";
-}
-
-function calculateCarbon() {
-  const distance = getNumericInput("distance");
-  const plastic = getNumericInput("plastic");
-  const electricity = getNumericInput("electricity");
-
-  if (distance === 0 && plastic === 0 && electricity === 0) {
-    showMessage("Masukkan minimal satu data terlebih dahulu.");
-    return;
-  }
-
-  // Estimasi sederhana untuk kebutuhan proyek edukasi, bukan alat ukur resmi.
-  const emission =
-    distance * EMISSION_FACTORS.distance +
-    plastic * EMISSION_FACTORS.plastic +
-    electricity * EMISSION_FACTORS.electricity;
-
-  const rounded = emission.toFixed(2);
-
-  const resultEl = document.getElementById("result");
-  const barEl = document.getElementById("progressBar");
-  const scoreEl = document.getElementById("scoreText");
-  const recEl = document.getElementById("recommendation");
-
-  if (resultEl) resultEl.textContent = rounded;
-  if (barEl) barEl.style.width = `${Math.min(emission * 4, 100)}%`;
-  if (scoreEl) scoreEl.textContent = getImpactSummary(emission);
-
-  if (recEl) {
-    const tips = buildRecommendations(distance, plastic, electricity);
-    const listItems = tips.map((tip) => `<li>${tip}</li>`).join("");
-    recEl.innerHTML = `<strong>EcoTrack Recommendation</strong><ul>${listItems}</ul>`;
-  }
-
-  localStorage.setItem("ecoResult", rounded);
-  loadSavedResult();
-}
-
-function clearData() {
-  INPUT_IDS.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.value = "";
+function closeAllDropdowns(exceptThis = null) {
+  document.querySelectorAll(".dropdown.is-open").forEach((openDropdown) => {
+    if (openDropdown !== exceptThis) {
+      openDropdown.classList.remove("is-open");
+      const link = openDropdown.querySelector(":scope > a");
+      if (link) link.setAttribute("aria-expanded", "false");
+    }
   });
+}
 
-  const resultEl = document.getElementById("result");
-  const barEl = document.getElementById("progressBar");
-  const scoreEl = document.getElementById("scoreText");
-  const recEl = document.getElementById("recommendation");
+/**
+ * Ensures same-page anchor links scroll smoothly with sticky header offset.
+ */
+function initSamePageSmoothScroll() {
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const navbar = document.querySelector(".navbar");
 
-  if (resultEl) resultEl.textContent = "0.00";
-  if (barEl) barEl.style.width = "0%";
-  if (scoreEl) scoreEl.textContent = "";
-  if (recEl) recEl.innerHTML = "";
+  document.querySelectorAll('a[href*="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const href = link.getAttribute("href");
+      if (!href || !href.includes("#")) return;
 
-  localStorage.removeItem("ecoResult");
-  loadSavedResult();
-  showMessage("Data berhasil dihapus.");
+      const [rawPath, hash] = href.split("#");
+      const targetPage = rawPath || currentPage;
+      if (targetPage !== currentPage || !hash) return;
+
+      const targetEl = document.getElementById(hash);
+      if (!targetEl) return;
+
+      e.preventDefault();
+      const navHeight = navbar ? navbar.offsetHeight + 16 : 90;
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - navHeight;
+
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: "smooth",
+      });
+
+      history.pushState(null, "", `#${hash}`);
+    });
+  });
 }
