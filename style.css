@@ -462,3 +462,38 @@ body {
 .vm-list li::marker {
     color: var(--primary-pink-dark);
 }
+
+/* --- ABOUT HERO INLINE BULLETS --- */
+.about-hero-content {
+    text-align: left;
+}
+
+.about-hero-content .badge,
+.about-hero-content h1 {
+    display: block;
+}
+
+.about-hero-content p {
+    max-width: none;
+    margin-bottom: 14px;
+}
+
+.hero-inline-bullets {
+    list-style-type: disc;
+    list-style-position: inside;
+    padding-left: 0;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.hero-inline-bullets li {
+    margin-bottom: 8px;
+}
+
+.hero-inline-bullets li:last-child {
+    margin-bottom: 0;
+}
+
+.hero-inline-bullets li::marker {
+    color: var(--primary-pink-dark);
+}
