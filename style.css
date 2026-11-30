@@ -239,20 +239,6 @@ body {
     align-items: center;
 }
 
-.mascot-placeholder {
-    height: 200px;
-    background-color: var(--bg-soft-pink);
-    border: 2px dashed var(--primary-pink);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--primary-pink-dark);
-    font-weight: 600;
-    text-align: center;
-    padding: 16px;
-}
-
 .mascot-text h3 {
     font-size: 1.5rem;
     color: var(--text-navy);
@@ -454,4 +440,25 @@ body {
     .mascot-container {
         grid-template-columns: 1fr;
     }
+}
+
+/* --- VISION & MISSION BULLET LISTS --- */
+.vm-list {
+    list-style-type: disc;
+    padding-left: 20px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+.vm-list li {
+    margin-bottom: 10px;
+}
+
+.vm-list li:last-child {
+    margin-bottom: 0;
+}
+
+.vm-list li::marker {
+    color: var(--primary-pink-dark);
 }
