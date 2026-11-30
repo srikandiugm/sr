@@ -127,15 +127,20 @@ body {
 
 /* --- 3. HERO & PAGE HEADERS --- */
 .hero, .about-hero {
+    width: 100%;
     background-color: var(--bg-light-pink);
     padding: 80px 24px;
     text-align: center;
     border-bottom: 1px solid var(--border-color);
 }
 
-.hero-content, .about-hero { max-width: 760px; margin: 0 auto; }
+.hero-content, .about-hero-content {
+    max-width: 760px;
+    margin: 0 auto;
+}
 
 .badge {
+    display: inline-block;
     background-color: var(--bg-soft-pink);
     color: var(--primary-pink-dark);
     padding: 6px 16px;
@@ -157,7 +162,6 @@ body {
     color: var(--text-muted);
     margin-bottom: 24px;
 }
-
 .hero-actions {
     display: flex;
     justify-content: center;
@@ -465,23 +469,20 @@ body {
 
 /* --- ABOUT HERO INLINE BULLETS --- */
 .about-hero-content {
-    text-align: left;
-}
-
-.about-hero-content .badge,
-.about-hero-content h1 {
-    display: block;
+    text-align: center;
 }
 
 .about-hero-content p {
     max-width: none;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
 .hero-inline-bullets {
     list-style-type: disc;
     list-style-position: inside;
     padding-left: 0;
+    margin: 0 auto;
+    max-width: 680px;
     color: var(--text-muted);
     font-size: 1.05rem;
 }
