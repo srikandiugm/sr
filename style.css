@@ -416,7 +416,7 @@ body {
     }
 }
 
-/* --- MASCOT IMAGE --- */
+/* --- MASCOT IMAGE (CONSTRAINED) --- */
 .mascot-media {
     min-width: 0;
     width: 100%;
