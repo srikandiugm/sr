@@ -495,39 +495,84 @@ body {
     transform: translateY(0);
 }
 
-/* --- ARTICLE: PROGRAMS TABLE THUMBNAILS --- */
-.proker-table th:first-child,
-.proker-table td:first-child {
-    width: 140px;
-    white-space: nowrap;
+
+/* --- ARTICLE: PROGRAMS CARD GRID --- */
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
 }
 
-.proker-table th:nth-child(2),
-.proker-table td:nth-child(2) {
-    width: 220px;
-    text-align: center;
-}
-
-.doc-thumb {
-    width: 180px;
-    height: 120px;
-    margin: 0 auto;
-    border-radius: 8px;
-    overflow: hidden;
-    background-color: var(--bg-soft-pink);
+.program-card {
+    background-color: var(--white);
     border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.doc-thumb img {
+.program-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+}
+
+.program-img-box {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: var(--bg-light-pink);
+    border-bottom: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.program-img-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
 
+.program-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.program-division {
+    align-self: flex-start;
+    background-color: var(--bg-soft-pink);
+    color: var(--primary-pink-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.program-body h3 {
+    font-size: 1.15rem;
+    color: var(--text-navy);
+    margin-bottom: 8px;
+}
+
+.program-body p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+@media (max-width: 960px) {
+    .programs-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 600px) {
-    .doc-thumb {
-        width: 140px;
-        height: 95px;
+    .programs-grid {
+        grid-template-columns: 1fr;
     }
 }
