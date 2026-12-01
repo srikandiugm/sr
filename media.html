@@ -1,21 +1,95 @@
-<!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Media — EcoTrack</title><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head>
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srikandi UGM</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
 <body>
-<header class="topbar"><a class="brand" href="index.html">ECOTRACK</a><nav><a href="index.html">Home</a><a href="about.html">About</a><a href="article.html">Article</a><a href="media.html">Media</a><a href="dashboard.html">Dashboard</a></nav><div class="top-actions"><button class="icon-btn" id="themeToggle">☾</button></div></header>
-<main class="inner-page"><span class="eyebrow">MEDIA</span><h1>Listen. Watch. Learn.</h1><p class="lead">Konten audio dan video singkat untuk menemani proses belajar tentang sustainability.</p><div id="mediaList" class="story-grid three media-cards"><article class="story-card"><div class="thumb art-green">🎧</div><h3>Memuat media...</h3></article></div></main>
-<footer><div class="footer-bottom"><span>© 2026 EcoTrack</span><a class="brand" href="index.html">ECOTRACK</a></div></footer><script>
-fetch("content/media.json").then(r=>r.json()).then(data=>{
- const list=document.getElementById("mediaList"); if(!list)return; list.innerHTML="";
- data.forEach((item,i)=>{
-  const c=document.createElement("article"); c.className="story-card";
-  const t=document.createElement("div"); t.className="thumb "+(["art-green","art-blue","art-sand"][i%3]); t.textContent=item.type.toLowerCase().includes("video")?"🎥":"🎧";
-  const sm=document.createElement("small"); sm.textContent=item.type;
-  const h=document.createElement("h3"); h.textContent=item.title;
-  const p=document.createElement("p"); p.textContent=item.description;
-  c.append(t,sm,h,p);
-  if(item.url){const a=document.createElement("a");a.className="btn outline";a.href=item.url;a.target="_blank";a.rel="noopener";a.textContent="Open";c.appendChild(a)}
-  list.appendChild(c);
- });
-}).catch(()=>{});
-</script>
-</body></html>
+
+
+    <!-- TOP NAVIGATION BAR -->
+<header class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <img src="SrikandiWebImg/Srikandi-Logo.png" alt="Srikandi UGM Logo">
+            <span>Srikandi UGM</span>
+        </a>
+
+        <nav aria-label="Primary Navigation">
+            <ul class="nav-links">
+
+                <!-- About Page -->
+                <li class="dropdown">
+                    <a href="about.html">About <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about.html#history">Our History</a></li>
+                        <li><a href="about.html#team">Team Structure</a></li>
+                        <li><a href="about.html#logo-meaning">Logo Meaning</a></li>
+                    </ul>
+                </li>
+
+                <!-- Article Page -->
+                <li class="dropdown">
+                    <a href="article.html">Articles <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="article.html#proker">Program Kerja</a></li>
+                        <li><a href="article.html#impact">Impact</a></li>
+                    </ul>
+                </li>
+
+                <!-- Media Page -->
+                <li class="dropdown">
+                    <a href="media.html">Media <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="media.html#gallery">Photo Gallery</a></li>
+                        <li><a href="media.html#videos">Video Documentation</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+ 
+    <!-- FOOTER WITH CONTACTS & SOCIALS -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h3>Srikandi UGM</h3>
+                <p>Inklusif Bertumbuh, Kolektif Berdampak</p>
+            </div>
+
+            <div class="footer-nav">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="article.html">Articles</a></li>
+                    <li><a href="media.html">Media</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-envelope"></i> <a href="mailto:srikandiugm1@gmail.com">srikandiugm1@gmail.com</a></p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/srikandi_ugm" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@SrikandiUGM" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="mailto:srikandiugm1@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://wa.me/+6285600657251" target="_blank" ><i class="fa-solid fa-phone"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Srikandi UGM. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
