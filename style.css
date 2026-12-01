@@ -576,3 +576,113 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* --- INDEX: HOTLINE & CONTACT BANNER --- */
+.contact-banner {
+    width: 100%;
+    background-color: var(--bg-soft-pink);
+    border-bottom: 1px solid var(--border-color);
+    padding: 36px 24px;
+}
+
+.contact-banner-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+}
+
+.hotline-highlight {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.hotline-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--primary-pink-dark);
+}
+
+.hotline-number {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-navy);
+    text-decoration: none;
+    letter-spacing: 0.4px;
+    padding: 6px 20px;
+    border-radius: 10px;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hotline-number:hover {
+    color: var(--primary-pink-dark);
+    border-color: var(--primary-pink);
+    transform: translateY(-2px);
+}
+
+.banner-channels {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.channel-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    color: var(--text-navy);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.channel-pill i {
+    color: var(--primary-pink-dark);
+    font-size: 1rem;
+    transition: color 0.2s ease;
+}
+
+.channel-pill:hover {
+    background-color: var(--primary-pink);
+    border-color: var(--primary-pink);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.channel-pill:hover i {
+    color: var(--white);
+}
+
+@media (max-width: 600px) {
+    .contact-banner {
+        padding: 28px 16px;
+    }
+
+    .hotline-number {
+        font-size: 1.4rem;
+        padding: 6px 14px;
+    }
+
+    .channel-pill {
+        font-size: 0.86rem;
+        padding: 8px 14px;
+    }
+}
