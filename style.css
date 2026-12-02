@@ -1,14 +1,15 @@
 /* --- 1. GLOBAL VARIABLES & RESET --- */
 :root {
-    --bg-light-pink: #FFF0F5;
-    --bg-soft-pink: #FFD6E5;
-    --primary-pink: #E05275;
-    --primary-pink-dark: #B83256;
-    --text-navy: #162447;
-    --text-muted: #4A5568;
+    --bg-light-pink: #FFF4FA;
+    --bg-soft-pink: #F7D9E8;
+    --primary-pink: #E70683;
+    --primary-pink-dark: #BA8194;
+    --accent-lilac: #D8BFD8;
+    --text-main: #111111;
+    --text-muted: #2B2B2B;
     --white: #FFFFFF;
-    --border-color: #F2B8CC;
-    --shadow: 0 4px 16px rgba(22, 36, 71, 0.06);
+    --border-color: #E8C4D6;
+    --shadow: 0 4px 16px rgba(17, 17, 17, 0.06);
 }
 
 *, *::before, *::after {
@@ -24,7 +25,7 @@ html {
 
 body {
     font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-    color: var(--text-navy);
+    color: var(--text-main);
     background-color: var(--white);
     line-height: 1.65;
 }
@@ -64,7 +65,7 @@ body {
     text-decoration: none;
     font-weight: 700;
     font-size: 1.25rem;
-    color: var(--text-navy);
+    color: var(--text-main);
     flex-shrink: 0;
 }
 
@@ -82,7 +83,7 @@ body {
 
 .nav-links > li > a {
     text-decoration: none;
-    color: var(--text-navy);
+    color: var(--text-main);
     font-weight: 600;
     font-size: 0.95rem;
     display: inline-flex;
@@ -93,7 +94,7 @@ body {
 
 .nav-links > li > a:hover,
 .nav-links > li > a.active {
-    color: var(--primary-pink-dark);
+    color: var(--primary-pink);
 }
 
 .nav-links i { font-size: 0.75rem; }
@@ -110,8 +111,8 @@ body {
     z-index: 1100;
     background-color: var(--white);
     min-width: 210px;
-    box-shadow: 0 10px 25px rgba(22, 36, 71, 0.1);
-    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 25px rgba(17, 17, 17, 0.1);
+    border: 1.5px solid var(--border-color);
     border-radius: 10px;
     list-style: none;
     padding: 8px 0;
@@ -133,14 +134,14 @@ body {
     display: block;
     padding: 10px 18px;
     text-decoration: none;
-    color: var(--text-navy);
+    color: var(--text-main);
     font-weight: 500;
     font-size: 0.9rem;
 }
 
 .dropdown-menu li a:hover {
     background-color: var(--bg-light-pink);
-    color: var(--primary-pink-dark);
+    color: var(--primary-pink);
 }
 
 /* --- 3. HERO & PAGE HEADERS --- */
@@ -149,7 +150,7 @@ body {
     background-color: var(--bg-light-pink);
     padding: 80px 24px;
     text-align: center;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1.5px solid var(--border-color);
 }
 
 .hero-content, .about-hero-content {
@@ -173,12 +174,12 @@ body {
     font-size: 2.5rem;
     margin: 16px 0;
     line-height: 1.2;
-    color: var(--text-navy);
+    color: var(--text-main);
 }
 
 .hero p, .about-hero p {
     font-size: 1.08rem;
-    color: var(--text-muted);
+    color: var(--text-main);
     margin-bottom: 24px;
 }
 
@@ -200,23 +201,23 @@ body {
 }
 
 .btn-primary {
-    background-color: var(--primary-pink-dark);
+    background-color: var(--primary-pink);
     color: var(--white);
 }
 
 .btn-primary:hover {
-    background-color: var(--primary-pink);
+    background-color: var(--primary-pink-dark);
     transform: translateY(-1px);
 }
 
 .btn-secondary {
     background-color: var(--white);
-    color: var(--text-navy);
+    color: var(--text-main);
     border: 1.5px solid var(--border-color);
 }
 
 .btn-secondary:hover {
-    background-color: var(--bg-soft-pink);
+    background-color: var(--accent-lilac);
     border-color: var(--primary-pink);
 }
 
@@ -224,7 +225,7 @@ body {
 .contact-banner {
     width: 100%;
     background-color: var(--bg-soft-pink);
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1.5px solid var(--border-color);
     padding: 36px 24px;
 }
 
@@ -251,14 +252,14 @@ body {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    color: var(--primary-pink-dark);
+    color: var(--primary-pink);
 }
 
 .hotline-number {
     font-size: 1.8rem;
     font-weight: 800;
     color: var(--white);
-    background-color: var(--primary-pink-dark);
+    background-color: var(--primary-pink);
     text-decoration: none;
     letter-spacing: 0.4px;
     padding: 8px 24px;
@@ -268,7 +269,7 @@ body {
 }
 
 .hotline-number:hover {
-    background-color: var(--primary-pink);
+    background-color: var(--primary-pink-dark);
     transform: translateY(-2px);
 }
 
@@ -287,7 +288,7 @@ body {
     border-radius: 999px;
     background-color: var(--white);
     border: 1.5px solid var(--border-color);
-    color: var(--text-navy);
+    color: var(--text-main);
     text-decoration: none;
     font-size: 0.92rem;
     font-weight: 600;
@@ -296,14 +297,14 @@ body {
 }
 
 .channel-pill i {
-    color: var(--primary-pink-dark);
+    color: var(--primary-pink);
     font-size: 1rem;
     transition: color 0.2s ease;
 }
 
 .channel-pill:hover {
-    background-color: var(--primary-pink-dark);
-    border-color: var(--primary-pink-dark);
+    background-color: var(--primary-pink);
+    border-color: var(--primary-pink);
     color: var(--white);
     transform: translateY(-2px);
 }
@@ -317,8 +318,8 @@ body {
 
 .bg-alt {
     background-color: var(--bg-light-pink);
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
+    border-top: 1.5px solid var(--border-color);
+    border-bottom: 1.5px solid var(--border-color);
 }
 
 .about-card, .vm-card {
@@ -331,12 +332,12 @@ body {
 
 .vm-card h2, .about-section-header h2, .section-title h2 {
     font-size: 1.75rem;
-    color: var(--text-navy);
+    color: var(--text-main);
     margin-bottom: 12px;
 }
 
 .vm-card p, .about-card p {
-    color: var(--text-muted);
+    color: var(--text-main);
     line-height: 1.7;
 }
 
@@ -354,7 +355,7 @@ body {
 
 .vm-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(22, 36, 71, 0.1);
+    box-shadow: 0 10px 25px rgba(17, 17, 17, 0.1);
 }
 
 .vm-icon {
@@ -373,14 +374,14 @@ body {
 .vm-list {
     list-style-type: disc;
     padding-left: 20px;
-    color: var(--text-muted);
+    color: var(--text-main);
     line-height: 1.7;
     font-size: 1rem;
 }
 
 .vm-list li { margin-bottom: 10px; }
 .vm-list li:last-child { margin-bottom: 0; }
-.vm-list li::marker { color: var(--primary-pink-dark); }
+.vm-list li::marker { color: var(--primary-pink); }
 
 /* --- 7. ABOUT: HERO BULLETS, CAROUSEL & MAKNA LOGO --- */
 .about-hero-content p {
@@ -394,13 +395,13 @@ body {
     padding-left: 0;
     margin: 0 auto;
     max-width: 680px;
-    color: var(--text-muted);
+    color: var(--text-main);
     font-size: 1.05rem;
 }
 
 .hero-inline-bullets li { margin-bottom: 8px; }
 .hero-inline-bullets li:last-child { margin-bottom: 0; }
-.hero-inline-bullets li::marker { color: var(--primary-pink-dark); }
+.hero-inline-bullets li::marker { color: var(--primary-pink); }
 
 .insta-carousel-wrapper {
     width: 100%;
@@ -412,7 +413,7 @@ body {
 }
 
 .insta-carousel-wrapper::-webkit-scrollbar { height: 8px; }
-.insta-carousel-wrapper::-webkit-scrollbar-track { background: var(--bg-soft-pink); border-radius: 4px; }
+.insta-carousel-wrapper::-webkit-scrollbar-track { background: var(--accent-lilac); border-radius: 4px; }
 .insta-carousel-wrapper::-webkit-scrollbar-thumb { background: var(--primary-pink); border-radius: 4px; }
 
 .insta-carousel-track {
@@ -437,7 +438,7 @@ body {
     width: 100%;
     height: 280px;
     background-color: var(--bg-light-pink);
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1.5px solid var(--border-color);
     overflow: hidden;
 }
 
@@ -457,13 +458,13 @@ body {
 
 .insta-caption h4 {
     font-size: 1.1rem;
-    color: var(--text-navy);
+    color: var(--text-main);
     margin-bottom: 8px;
 }
 
 .insta-caption p {
     font-size: 0.9rem;
-    color: var(--text-muted);
+    color: var(--text-main);
     margin-bottom: 16px;
     flex-grow: 1;
 }
@@ -471,7 +472,7 @@ body {
 .insta-link {
     font-size: 0.88rem;
     font-weight: 700;
-    color: var(--primary-pink-dark);
+    color: var(--primary-pink);
     text-decoration: none;
 }
 
@@ -493,7 +494,7 @@ body {
 }
 
 .logo-intro {
-    color: var(--text-navy);
+    color: var(--text-main);
     margin-bottom: 20px;
     font-size: 1rem;
     font-weight: 500;
@@ -512,17 +513,17 @@ body {
 }
 
 .meaning-table th {
-    background-color: var(--primary-pink-dark);
+    background-color: var(--primary-pink);
     color: var(--white);
     font-weight: 700;
     padding: 14px 18px;
     text-align: center;
-    border: 1px solid var(--primary-pink-dark);
+    border: 1px solid var(--primary-pink);
 }
 
 .meaning-table td {
     padding: 14px 18px;
-    color: var(--text-navy);
+    color: var(--text-main);
     border: 1px solid var(--border-color);
     vertical-align: top;
     line-height: 1.65;
@@ -551,14 +552,14 @@ body {
 
 .program-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(22, 36, 71, 0.1);
+    box-shadow: 0 10px 25px rgba(17, 17, 17, 0.1);
 }
 
 .program-img-box {
     width: 100%;
     aspect-ratio: 16 / 10;
     background-color: var(--bg-light-pink);
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1.5px solid var(--border-color);
     overflow: hidden;
 }
 
@@ -578,8 +579,8 @@ body {
 
 .program-division {
     align-self: flex-start;
-    background-color: var(--bg-soft-pink);
-    color: var(--primary-pink-dark);
+    background-color: var(--accent-lilac);
+    color: var(--text-main);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.5px;
@@ -590,13 +591,13 @@ body {
 
 .program-body h3 {
     font-size: 1.15rem;
-    color: var(--text-navy);
+    color: var(--text-main);
     margin-bottom: 8px;
 }
 
 .program-body p {
     font-size: 0.95rem;
-    color: var(--text-muted);
+    color: var(--text-main);
     line-height: 1.65;
 }
 
@@ -614,12 +615,12 @@ body {
     padding-bottom: 36px;
 }
 
-.footer-about h3 { margin-bottom: 12px; color: var(--text-navy); }
-.footer-about p, .footer-nav a, .footer-contact a { color: var(--text-muted); text-decoration: none; }
-.footer-nav h4, .footer-contact h4 { margin-bottom: 14px; font-size: 1.05rem; color: var(--text-navy); }
+.footer-about h3 { margin-bottom: 12px; color: var(--text-main); }
+.footer-about p, .footer-nav a, .footer-contact a { color: var(--text-main); text-decoration: none; }
+.footer-nav h4, .footer-contact h4 { margin-bottom: 14px; font-size: 1.05rem; color: var(--text-main); }
 .footer-nav ul { list-style: none; }
 .footer-nav li { margin-bottom: 8px; }
-.footer-nav a:hover, .footer-contact a:hover { color: var(--primary-pink-dark); }
+.footer-nav a:hover, .footer-contact a:hover { color: var(--primary-pink); }
 
 .social-links {
     display: flex;
@@ -637,22 +638,22 @@ body {
     background-color: var(--white);
     border: 1.5px solid var(--border-color);
     border-radius: 50%;
-    color: var(--text-navy);
+    color: var(--text-main);
     font-size: 1rem;
     transition: all 0.2s ease;
 }
 
 .social-links a:hover {
-    background-color: var(--primary-pink-dark);
+    background-color: var(--primary-pink);
     color: var(--white);
-    border-color: var(--primary-pink-dark);
+    border-color: var(--primary-pink);
 }
 
 .footer-bottom {
     text-align: center;
     padding: 20px 24px;
-    border-top: 1px solid var(--border-color);
-    color: var(--text-muted);
+    border-top: 1.5px solid var(--border-color);
+    color: var(--text-main);
     font-size: 0.85rem;
 }
 
@@ -725,8 +726,9 @@ body {
     .meaning-table th, .meaning-table td { padding: 12px; font-size: 0.9rem; }
 
     .footer { padding-top: 40px; }
+}
 
-    /* --- 11. READER EXPERIENCE: PROGRESS BAR, BACK-TO-TOP & POLISH --- */
+/* --- 11. READER EXPERIENCE: PROGRESS BAR, BACK-TO-TOP & POLISH --- */
 .reading-progress {
     position: absolute;
     left: 0;
@@ -738,15 +740,13 @@ body {
     pointer-events: none;
 }
 
-/* Clear keyboard focus rings without cluttering mouse clicks */
 a:focus-visible,
 button:focus-visible {
-    outline: 2.5px solid var(--primary-pink-dark);
+    outline: 2.5px solid var(--primary-pink);
     outline-offset: 2px;
     border-radius: 6px;
 }
 
-/* Gentle reveal animation (progressive enhancement) */
 .js-reveal {
     opacity: 0;
     transform: translateY(16px);
@@ -758,7 +758,6 @@ button:focus-visible {
     transform: translateY(0);
 }
 
-/* Back to top button */
 .back-to-top {
     position: fixed;
     right: 22px;
@@ -767,10 +766,10 @@ button:focus-visible {
     height: 44px;
     border-radius: 50%;
     border: 1.5px solid var(--border-color);
-    background-color: var(--primary-pink-dark);
+    background-color: var(--primary-pink);
     color: var(--white);
     font-size: 1rem;
-    box-shadow: 0 8px 20px rgba(22, 36, 71, 0.16);
+    box-shadow: 0 8px 20px rgba(17, 17, 17, 0.16);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -789,7 +788,7 @@ button:focus-visible {
 }
 
 .back-to-top:hover {
-    background-color: var(--primary-pink);
+    background-color: var(--primary-pink-dark);
     transform: translateY(-2px);
 }
 
@@ -816,5 +815,4 @@ button:focus-visible {
         width: 40px;
         height: 40px;
     }
-}
 }
