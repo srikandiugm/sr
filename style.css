@@ -665,33 +665,35 @@ body {
 }
 
 @media (max-width: 768px) {
-    html { scroll-padding-top: 115px; }
+    html { scroll-padding-top: 95px; }
 
-    .container { padding: 0 18px; }
+    .container { padding: 0 14px; }
 
+    /* Compact navbar */
     .nav-container {
         flex-direction: column;
         align-items: center;
-        padding: 12px 16px;
-        gap: 8px;
+        padding: 8px 12px;
+        min-height: auto;
+        gap: 4px;
     }
 
-    .logo { font-size: 1.1rem; }
-    .logo img { height: 34px; }
+    .logo { font-size: 0.98rem; gap: 8px; }
+    .logo img { height: 28px; }
 
     .nav-links {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 14px 18px;
+        gap: 6px 14px;
     }
 
-    .dropdown { padding: 6px 0; }
-    .nav-links > li > a { font-size: 0.88rem; }
+    .dropdown { padding: 4px 0; }
+    .nav-links > li > a { font-size: 0.82rem; }
 
     .dropdown-menu {
         left: 50%;
         transform: translate(-50%, 6px);
-        min-width: 185px;
+        min-width: 170px;
     }
 
     .dropdown:hover .dropdown-menu,
@@ -700,32 +702,70 @@ body {
         transform: translate(-50%, 0);
     }
 
-    .hero, .about-hero { padding: 52px 18px; }
-    .hero h1, .about-hero h1 { font-size: 1.9rem; margin: 12px 0; }
-    .hero p, .about-hero p { font-size: 1rem; }
+    /* Smaller hero text, badge & buttons */
+    .hero, .about-hero { padding: 34px 14px; }
+    .badge {
+        font-size: 0.66rem;
+        padding: 4px 10px;
+        letter-spacing: 0.4px;
+    }
+    .hero h1, .about-hero h1 { font-size: 1.45rem; margin: 10px 0 8px; }
+    .hero p, .about-hero p { font-size: 0.88rem; margin-bottom: 16px; }
 
-    .section, .about-section { padding: 48px 0; }
-    .about-card, .vm-card { padding: 22px 18px; border-radius: 12px; }
-    .vm-card h2, .about-section-header h2, .section-title h2 { font-size: 1.45rem; }
+    .hero-actions { gap: 8px; }
+    .btn {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+        border-radius: 6px;
+    }
+
+    /* Compact hotline & contact banner */
+    .contact-banner { padding: 20px 12px; }
+    .contact-banner-inner { gap: 12px; }
+    .hotline-label { font-size: 0.7rem; gap: 5px; }
+    .hotline-number {
+        font-size: 1.05rem;
+        padding: 6px 14px;
+        border-radius: 8px;
+    }
+
+    .banner-channels { gap: 6px; }
+    .channel-pill {
+        font-size: 0.75rem;
+        padding: 6px 11px;
+        gap: 6px;
+    }
+    .channel-pill i { font-size: 0.82rem; }
+
+    /* Tighter section spacing & card text */
+    .section, .about-section { padding: 32px 0; }
+    .about-card, .vm-card { padding: 16px 14px; border-radius: 10px; }
+    .vm-card h2, .about-section-header h2, .section-title h2 { font-size: 1.2rem; margin-bottom: 8px; }
+    .vm-card p, .about-card p, .vm-list { font-size: 0.86rem; line-height: 1.55; }
 
     .vision-mission-grid,
     .programs-grid,
     .footer-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 14px;
     }
 
-    .contact-banner { padding: 28px 16px; }
-    .hotline-number { font-size: 1.35rem; padding: 8px 18px; }
-    .channel-pill { font-size: 0.86rem; padding: 8px 14px; }
+    .insta-card { width: 240px; }
+    .insta-img-box { height: 190px; }
+    .insta-caption { padding: 14px; }
+    .insta-caption h4 { font-size: 0.98rem; }
+    .insta-caption p { font-size: 0.82rem; margin-bottom: 10px; }
 
-    .insta-card { width: 270px; }
-    .insta-img-box { height: 230px; }
+    .logo-showcase img { width: 120px; }
+    .meaning-table th, .meaning-table td { padding: 9px 10px; font-size: 0.8rem; }
 
-    .logo-showcase img { width: 140px; }
-    .meaning-table th, .meaning-table td { padding: 12px; font-size: 0.9rem; }
-
-    .footer { padding-top: 40px; }
+    .footer { padding-top: 28px; }
+    .footer-grid { gap: 20px; padding-bottom: 24px; }
+    .footer-about h3 { font-size: 1.05rem; }
+    .footer-nav h4, .footer-contact h4 { font-size: 0.92rem; margin-bottom: 8px; }
+    .footer-about p, .footer-nav a, .footer-contact a { font-size: 0.82rem; }
+    .social-links a { width: 32px; height: 32px; font-size: 0.88rem; }
+    .footer-bottom { padding: 14px 12px; font-size: 0.75rem; }
 }
 
 /* --- 11. READER EXPERIENCE: PROGRESS BAR, BACK-TO-TOP & POLISH --- */
