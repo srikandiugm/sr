@@ -10,11 +10,3 @@
     --border-color: #D8BFD8;
     --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
-```[cite: 3]
-
-### Key Tweaks Where `#E70683` Meets Text
-* **Body, headings, cards, & table cells:** Use `var(--text-navy)` (`#000000`) and `var(--text-muted)` (`#1F1F1F`) on `#FFFFFF`, `#FFF4FA`, or `#D8BFD8` surfaces so all body copy stays pure black and high-contrast[cite: 3].
-* **Solid `#E70683` fills (`.badge`, `.btn-primary`, `.hotline-number`, `.meaning-table th`, `.vm-icon`):** Keep `color: var(--white)` (`#FFFFFF`) so the text pops clearly against the bright magenta `#E70683` background[cite: 3].
-* **Hover states & accents:** Use `#E70683` for active links/borders and `#BA8194` for muted secondary accents or hover states[cite: 3].
-
-If you'd like, paste your current `style.css` or let me know if you want `#E70683` kept strictly to buttons/accents while `#FFF4FA` and `#FFFFFF` carry most of the background area.
