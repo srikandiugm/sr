@@ -2,23 +2,28 @@ document.addEventListener("DOMContentLoaded", () => {
   initActiveNavLink();
   initDropdowns();
   initSamePageSmoothScroll();
+  initReadingProgress();
+  initScrollSpy();
+  initScrollReveals();
+  initBackToTop();
+  initImageFallbacks();
 });
 
 /**
  * Highlights the top-level nav link matching the current HTML filename.
  */
 function initActiveNavLink() {
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const currentPage = getCurrentPageName();
   const topLinks = document.querySelectorAll(".nav-links > li > a");
 
   topLinks.forEach((link) => {
-    const hrefPage = (link.getAttribute("href") || "").split("#")[0];
+    const hrefPage = (link.getAttribute("href") || "").split("#")[0] || "index.html";
     link.classList.toggle("active", hrefPage === currentPage);
   });
 }
 
 /**
- * Improves dropdown usability on click, touch, and keyboard without blocking navigation.
+ * Supports tap/click toggling on smaller viewports while keeping desktop hover/click fast.
  */
 function initDropdowns() {
   const dropdowns = document.querySelectorAll(".dropdown");
@@ -28,11 +33,10 @@ function initDropdowns() {
     const menu = dropdown.querySelector(".dropdown-menu");
     if (!toggleLink || !menu) return;
 
-    // On touch/mobile viewports or when clicking the chevron/parent link with no submenu click yet,
-    // allow normal navigation on desktop while supporting tap toggle on smaller screens.
+    toggleLink.setAttribute("aria-expanded", "false");
+
     toggleLink.addEventListener("click", (e) => {
-      const isMobile = window.innerWidth <= 900;
-      if (!isMobile) return;
+      if (window.innerWidth > 768) return;
 
       const isOpen = dropdown.classList.contains("is-open");
       if (!isOpen) {
@@ -43,22 +47,17 @@ function initDropdowns() {
       }
     });
 
-    // Close dropdown after selecting an item inside it
     menu.querySelectorAll("a").forEach((subLink) => {
-      subLink.addEventListener("click", () => {
-        closeAllDropdowns();
-      });
+      subLink.addEventListener("click", () => closeAllDropdowns());
     });
   });
 
-  // Close open dropdowns when clicking outside
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".dropdown")) {
       closeAllDropdowns();
     }
   });
 
-  // Close open dropdowns on Escape
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeAllDropdowns();
@@ -77,10 +76,10 @@ function closeAllDropdowns(exceptThis = null) {
 }
 
 /**
- * Ensures same-page anchor links scroll smoothly with sticky header offset.
+ * Smoothly scrolls to same-page anchors accounting for sticky header height.
  */
 function initSamePageSmoothScroll() {
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const currentPage = getCurrentPageName();
   const navbar = document.querySelector(".navbar");
 
   document.querySelectorAll('a[href*="#"]').forEach((link) => {
@@ -96,15 +95,162 @@ function initSamePageSmoothScroll() {
       if (!targetEl) return;
 
       e.preventDefault();
-      const navHeight = navbar ? navbar.offsetHeight + 16 : 90;
-      const top = targetEl.getBoundingClientRect().top + window.scrollY - navHeight;
+      const offset = (navbar ? navbar.offsetHeight : 75) + 16;
+      const top = targetEl.getBoundingClientRect().top + window.scrollY - offset;
 
       window.scrollTo({
         top: Math.max(0, top),
-        behavior: "smooth",
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
       });
 
       history.pushState(null, "", `#${hash}`);
     });
   });
+}
+
+/**
+ * Adds a subtle scroll progress line at the bottom of the navbar.
+ */
+function initReadingProgress() {
+  const navbar = document.querySelector(".navbar");
+  if (!navbar) return;
+
+  const bar = document.createElement("div");
+  bar.className = "reading-progress";
+  bar.setAttribute("aria-hidden", "true");
+  navbar.appendChild(bar);
+
+  const updateProgress = () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    bar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+  };
+
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress, { passive: true });
+  updateProgress();
+}
+
+/**
+ * Highlights matching sub-links in the dropdown as sections enter view.
+ */
+function initScrollSpy() {
+  const currentPage = getCurrentPageName();
+  const subLinks = Array.from(document.querySelectorAll(".dropdown-menu a")).filter((a) => {
+    const href = a.getAttribute("href") || "";
+    const [page, hash] = href.split("#");
+    return Boolean(hash) && (!page || page === currentPage);
+  });
+
+  if (!subLinks.length) return;
+
+  const sections = subLinks
+    .map((link) => {
+      const hash = link.getAttribute("href").split("#")[1];
+      const el = document.getElementById(hash);
+      return el ? { el, link } : null;
+    })
+    .filter(Boolean);
+
+  if (!sections.length) return;
+
+  const onScroll = () => {
+    const marker = window.scrollY + 150;
+    let currentMatch = null;
+
+    sections.forEach(({ el, link }) => {
+      if (el.offsetTop <= marker) {
+        currentMatch = link;
+      }
+    });
+
+    subLinks.forEach((link) => link.classList.remove("active"));
+    if (currentMatch) currentMatch.classList.add("active");
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+/**
+ * Gently fades/slides cards into view using IntersectionObserver.
+ */
+function initScrollReveals() {
+  if (prefersReducedMotion() || !("IntersectionObserver" in window)) return;
+
+  const targets = document.querySelectorAll(".vm-card, .about-card, .program-card");
+  if (!targets.length) return;
+
+  targets.forEach((el) => el.classList.add("js-reveal"));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -20px 0px" }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}
+
+/**
+ * Creates a floating back-to-top button once the reader scrolls down.
+ */
+function initBackToTop() {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "back-to-top";
+  btn.setAttribute("aria-label", "Kembali ke atas");
+  btn.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+  document.body.appendChild(btn);
+
+  const toggleVisibility = () => {
+    btn.classList.toggle("is-visible", window.scrollY > 420);
+  };
+
+  btn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  });
+
+  window.addEventListener("scroll", toggleVisibility, { passive: true });
+  toggleVisibility();
+}
+
+/**
+ * Prevents ugly broken-image icons if an asset filename hasn't been added yet.
+ */
+function initImageFallbacks() {
+  document.querySelectorAll("img").forEach((img) => {
+    img.addEventListener("error", () => {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "true";
+      img.style.display = "none";
+      const parent = img.parentElement;
+      if (parent && !parent.querySelector(".img-missing-note")) {
+        const note = document.createElement("span");
+        note.className = "img-missing-note";
+        note.textContent = img.alt || "Gambar belum tersedia";
+        note.style.cssText =
+          "font-size:0.82rem;font-weight:600;color:#B83256;padding:12px;text-align:center;";
+        parent.appendChild(note);
+      }
+    });
+  });
+}
+
+function getCurrentPageName() {
+  const path = window.location.pathname.split("/").pop();
+  return path || "index.html";
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
