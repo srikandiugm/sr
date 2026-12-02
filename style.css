@@ -726,3 +726,95 @@ body {
 
     .footer { padding-top: 40px; }
 }
+
+/* --- 11. READER EXPERIENCE: PROGRESS BAR, BACK-TO-TOP & POLISH --- */
+.reading-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary-pink), var(--primary-pink-dark));
+    transition: width 0.08s linear;
+    pointer-events: none;
+}
+
+/* Clear keyboard focus rings without cluttering mouse clicks */
+a:focus-visible,
+button:focus-visible {
+    outline: 2.5px solid var(--primary-pink-dark);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* Gentle reveal animation (progressive enhancement) */
+.js-reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.js-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Back to top button */
+.back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-color);
+    background-color: var(--primary-pink-dark);
+    color: var(--white);
+    font-size: 1rem;
+    box-shadow: 0 8px 20px rgba(22, 36, 71, 0.16);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background-color 0.2s ease;
+    z-index: 950;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: var(--primary-pink);
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .reading-progress,
+    .back-to-top,
+    .dropdown-menu,
+    .program-card,
+    .vm-card {
+        transition: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 40px;
+        height: 40px;
+    }
+}
